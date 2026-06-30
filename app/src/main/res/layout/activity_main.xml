@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_dark">
+
+    <!-- Display area: shows the expression history and current value -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        android:orientation="vertical"
+        android:gravity="bottom|end"
+        android:background="@color/display_bg"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp">
+
+        <TextView
+            android:id="@+id/tvMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DEG"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvExpression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/text_secondary"
+            android:textSize="22sp"
+            android:maxLines="2"
+            android:ellipsize="start"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/text_primary"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="start"
+            android:text="0" />
+    </LinearLayout>
+
+    <!-- Toggle row 1: switch between Basic and Scientific keypad -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/display_bg"
+        android:paddingHorizontal="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnToggleScientific"
+            style="@style/CalcButton.Function"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="40dp"
+            android:layout_margin="4dp"
+            android:text="Scientific ▾" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDegRad"
+            style="@style/CalcButton.Function"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="40dp"
+            android:layout_margin="4dp"
+            android:text="DEG" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSecondFunc"
+            style="@style/CalcButton.Function"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="40dp"
+            android:layout_margin="4dp"
+            android:text="2nd" />
+    </LinearLayout>
+
+    <!-- Toggle row 2: navigate to the bonus modules -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/display_bg"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="6dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenMatrix"
+            style="@style/CalcButton.Function"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="40dp"
+            android:layout_margin="4dp"
+            android:text="Matrix" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenCombinatorics"
+            style="@style/CalcButton.Function"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="40dp"
+            android:layout_margin="4dp"
+            android:text="Combinatorics" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenStatistics"
+            style="@style/CalcButton.Function"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="40dp"
+            android:layout_margin="4dp"
+            android:text="Statistics" />
+
+    </LinearLayout>
+
+    <!-- Scientific keypad: trig, hyperbolic trig, powers, logs. Hidden by default. -->
+    <GridLayout
+        android:id="@+id/gridScientific"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="4"
+        android:columnCount="5"
+        android:rowCount="2"
+        android:visibility="gone"
+        android:padding="2dp">
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSin" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="sin" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCos" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="cos" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnTan" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="tan" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnLog" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="log" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnLn" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="ln" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSinh" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="sinh" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCosh" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="cosh" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnTanh" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="tanh" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPow" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="xʸ" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSqrt" style="@style/CalcButton.Function" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="√x" />
+
+    </GridLayout>
+
+    <!-- Standard keypad: digits, basic operators, clear/equals -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="9"
+        android:columnCount="4"
+        android:rowCount="5"
+        android:padding="2dp">
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/CalcButton.Clear" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="AC" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPlusMinus" style="@style/CalcButton.Clear" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="+/-" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPercent" style="@style/CalcButton.Clear" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="%" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDivide" style="@style/CalcButton.Operator" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="÷" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn7" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="7" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn8" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="8" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn9" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="9" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMultiply" style="@style/CalcButton.Operator" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="×" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn4" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="4" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn5" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="5" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn6" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="6" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSubtract" style="@style/CalcButton.Operator" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="−" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn1" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="1" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn2" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="2" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn3" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="3" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnAdd" style="@style/CalcButton.Operator" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="+" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn0" style="@style/CalcButton.Number" android:layout_columnSpan="2" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="0" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDecimal" style="@style/CalcButton.Number" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="." />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnEquals" style="@style/CalcButton.Equals" android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_gravity="fill" android:text="=" />
+
+    </GridLayout>
+
+</LinearLayout>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Matrix Operations"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Size selector -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSize2"
+                style="@style/CalcButton.Function"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="2×2" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSize3"
+                style="@style/CalcButton.Function"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="3×3" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSize4"
+                style="@style/CalcButton.Function"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="4×4" />
+        </LinearLayout>
+
+        <!-- Matrix A -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Matrix A"
+            android:textColor="@color/btn_operator"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <GridLayout
+            android:id="@+id/gridMatrixA"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Matrix B -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Matrix B (not needed for transpose/determinant/inverse)"
+            android:textColor="@color/btn_operator"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <GridLayout
+            android:id="@+id/gridMatrixB"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Operation buttons -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMatAdd" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="A + B" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMatSub" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="A − B" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMatMul" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="A × B" />
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMatTranspose" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="Aᵗ" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMatDet" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="det(A)" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMatInverse" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="A⁻¹" />
+        </GridLayout>
+
+        <!-- Result -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Result"
+            android:textColor="@color/btn_operator"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvMatrixResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="80dp"
+            android:background="@color/display_bg"
+            android:padding="12dp"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:fontFamily="monospace"
+            android:text="—" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Permutations &amp; Combinations"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="n (total items)"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/etCombN"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/display_bg"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:padding="12dp"
+            android:inputType="number"
+            android:hint="e.g. 10"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="r (items chosen)"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/etCombR"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/display_bg"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:padding="12dp"
+            android:inputType="number"
+            android:hint="e.g. 3"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="16dp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnFactorial" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="48dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="n!" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnPermutation" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="48dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="nPr" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCombination" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="48dp" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="nCr" />
+        </GridLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Result"
+            android:textColor="@color/btn_operator"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvCombResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="60dp"
+            android:background="@color/display_bg"
+            android:padding="12dp"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:text="—" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="n! = n × (n−1) × … × 1
+nPr = n! / (n−r)!
+nCr = n! / (r! × (n−r)!)"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+</ScrollView>
